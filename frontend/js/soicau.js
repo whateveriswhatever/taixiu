@@ -63,7 +63,7 @@ class SoiCauManager {
 
       html += `
         <div class="soicau-bead ${beadClass} ${isNewest ? 'bead-newest' : ''}"
-             title="Phiên #${r.round_id}: ${r.dice ? r.dice.join('-') : ''} = ${r.total} (${isTai ? 'Tài' : 'Xỉu'})">
+             title="Phiên #${r.round_id}: ${r.dice ? r.dice.join('-') : ''} = ${r.total} (${isTriple ? 'Bão' : isTai ? 'Tài' : 'Xỉu'})">
           <span class="bead-letter">${label}</span>
           <span class="bead-total">${r.total}</span>
         </div>

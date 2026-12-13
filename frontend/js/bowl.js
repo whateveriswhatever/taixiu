@@ -54,6 +54,7 @@ class BowlController {
     this.currentY = 0;
 
     this.bowlEl.setPointerCapture(e.pointerId);
+    this.bowlEl.style.transition = 'none';
     this.bowlEl.classList.add('dragging');
     if (this.squeezeGuideEl) {
       this.squeezeGuideEl.style.opacity = '0';
@@ -120,7 +121,7 @@ class BowlController {
     this.currentY = 0;
 
     this.bowlEl.classList.remove('revealed', 'dragging', 'shaking');
-    this.bowlEl.style.transition = 'all 0.5s ease-out';
+    this.bowlEl.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
     this.bowlEl.style.transform = 'translate3d(0, 0, 0) scale(1)';
     this.bowlEl.style.opacity = '1';
 

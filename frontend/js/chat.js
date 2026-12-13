@@ -29,11 +29,11 @@ class ChatManager {
       'Húp trọn 10 củ rồi! Cảm ơn anh em đã hô Tài nhé!',
       'Cầu 1-1 đẹp như tranh vẽ, ae cứ theo nhịp mà đánh',
       'Đánh nhỏ vui vẻ chờ bão thôi các bác',
-      'Bão 5-5-5 kìa vãi chưởng x180 lần tiền!!',
+      'Lâu lắm rồi chưa thấy bão 5-5-5!',
       'Có ai theo Xỉu cùng tôi không, giơ cánh tay lên nào',
       'Cứu em với các bác ơi, đang ngoài đảo xa quá...',
       'Đại gia vừa ăn 50 củ cửa Tài đỉnh chóp thật sự!',
-      'Gãy cầu rồi cay quá, tay sau gấp đôi lấy lại',
+      'Tay này ai mở bát rồi?',
       'Bát này nặn ra 1 nút đỏ là ấm lòng rồi',
       'Nặn ra 6 với 6 là xác định lượm lúa!',
       'Hôm nay đỏ thật sự, ăn thông 5 tay liền'
@@ -59,10 +59,10 @@ class ChatManager {
 
   _seedInitialMessages() {
     const initialSamples = [
-      { sender: 'Hệ Thống', vip: 'ADMIN', text: 'Chào mừng quý khách đến với sàn TÀI XỈU HOÀNG GIA! Chúc bạn may mắn phát tài!', isSystem: true },
-      { sender: 'Lộc_Phát_6868', vip: 'VIP 5', text: 'Cầu này đẹp quá ae ơi, tay này vào Tài mạnh dạn lên!', isSystem: false },
-      { sender: 'Bách_Chiến_Vip', vip: 'VIP 7', text: 'Vừa húp 5 củ Tài tay trước, tay này nghỉ dưỡng sức', isSystem: false },
-      { sender: 'Thánh_Soi_Cầu', vip: 'VIP 3', text: 'Cầu đang có dấu hiệu bệt Tài dài đấy ae lưu ý nhé', isSystem: false }
+      { sender: 'Hệ Thống', vip: 'ADMIN', text: 'Chào mừng bạn đến với Tài Xỉu Hoàng Gia! Bàn chơi thử sử dụng tiền ảo.', isSystem: true },
+      { sender: 'Lộc_Phát_6868', vip: 'VIP 5', text: 'Anh em vào bàn đông vui quá 😄', isSystem: false },
+      { sender: 'Bách_Chiến_Vip', vip: 'VIP 7', text: 'Có ai thích tự nặn bát không?', isSystem: false },
+      { sender: 'Thánh_Soi_Cầu', vip: 'VIP 3', text: 'Tui toàn kéo từ từ xem từng viên thôi', isSystem: false }
     ];
 
     initialSamples.forEach(msg => this.addMessage(msg));
@@ -146,6 +146,9 @@ class ChatManager {
     `;
 
     this.messagesContainer.appendChild(el);
+    if (this.messagesContainer.childElementCount > this.maxMessages) {
+      this.messagesContainer.firstElementChild.remove();
+    }
     // Tự động cuộn xuống dưới cùng
     this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
   }
