@@ -197,9 +197,15 @@ class TaiXiuApp {
     }
 
     // Bật/Tắt âm thanh
+    const renderSound = () => {
+      const muted = window.soundEngine.isMuted();
+      this.el.btnSound.setAttribute('aria-pressed', String(!muted));
+      this.el.btnSound.querySelector('use').setAttribute('href', muted ? '#i-mute' : '#i-sound');
+    };
+    renderSound();
     this.el.btnSound.addEventListener('click', () => {
-      const isMuted = window.soundEngine.toggleMute();
-      this.el.btnSound.innerHTML = isMuted ? '🔇 <span class="hidden sm:inline">Tắt Âm</span>' : '🔊 <span class="hidden sm:inline">Bật Âm</span>';
+      window.soundEngine.toggleMute();
+      renderSound();
     });
 
     // Mở các modal
@@ -240,8 +246,9 @@ class TaiXiuApp {
   _renderChips() {
     this.el.chipsTrack.innerHTML = '';
     this.chips.forEach(chip => {
-      const chipEl = document.createElement('div');
-      chipEl.className = `poker-chip ${chip.class} ${chip.val === this.selectedChipValue ? 'selected' : ''}`;
+      const chipEl = document.createElement('button');
+      chipEl.setAttribute('aria-pressed', String(chip.val === this.selectedChipValue));
+      chipEl.className = `poker-chip ${chip.class}`;
       chipEl.dataset.val = chip.val;
       chipEl.innerHTML = `
         <div class="chip-inner">
@@ -250,8 +257,8 @@ class TaiXiuApp {
       `;
       chipEl.addEventListener('click', () => {
         this.selectedChipValue = chip.val;
-        document.querySelectorAll('.poker-chip').forEach(c => c.classList.remove('selected'));
-        chipEl.classList.add('selected');
+        this.el.chipsTrack.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+        chipEl.setAttribute('aria-pressed', 'true');
         if (window.soundEngine) window.soundEngine.playChip();
       });
       this.el.chipsTrack.appendChild(chipEl);
@@ -261,8 +268,7 @@ class TaiXiuApp {
   _updateSqueezeToggleLabel() {
     if (!this.el.squeezeStatusLabel) return;
     const isMode = this.bowlController.isSqueezeMode;
-    this.el.squeezeStatusLabel.textContent = isMode ? 'Nặn Bát: BẬT' : 'Nặn Bát: TẮT';
-    this.el.squeezeStatusLabel.className = isMode ? 'text-emerald-400 font-bold' : 'text-gray-400 font-bold';
+    this.el.btnToggleSqueeze.setAttribute('aria-pressed', String(isMode));
   }
 
   _startApp() {
@@ -323,8 +329,8 @@ class TaiXiuApp {
 
     // Cập nhật giao diện
     this.el.roundIdText.textContent = `#${this.round.round_id}`;
-    this.el.serverSeedHashShort.textContent = `${this.round.server_seed_hash.substring(0, 10)}...${this.round.server_seed_hash.substring(54)}`;
-    this.el.roundStatusBadge.textContent = 'MỞ ĐẶT CƯỢC';
+    this.el.serverSeedHashShort.textContent = `${this.round.server_seed_hash.substring(0, 5)}…${this.round.server_seed_hash.slice(-5)}`;
+    this.el.roundStatusBadge.textContent = 'MỜI ĐẶT CƯỢC';
     this.el.roundStatusBadge.className = 'status-badge badge-betting';
     this._clearWinHighlights();
 
@@ -370,7 +376,8 @@ class TaiXiuApp {
 
   _updateCountdownDisplay() {
     const cd = Math.max(0, this.round.countdown);
-    this.el.countdownNumber.textContent = cd;
+    this.el.countdownNumber.textContent = cd || '';
+    this.el.countdownRing.parentElement.style.visibility = cd ? 'visible' : 'hidden';
 
     if (this.el.countdownRing) {
       // 35 giây tổng
@@ -715,9 +722,9 @@ class TaiXiuApp {
     const xiuBet = this.currentBets.XIU || 0;
     const tripleBet = this.currentBets.TRIPLE_ANY || 0;
 
-    this.el.taiUserBet.textContent = taiBet > 0 ? `Bạn cược: ${Number(taiBet).toLocaleString('vi-VN')} đ` : '';
-    this.el.xiuUserBet.textContent = xiuBet > 0 ? `Bạn cược: ${Number(xiuBet).toLocaleString('vi-VN')} đ` : '';
-    this.el.tripleUserBet.textContent = tripleBet > 0 ? `Bạn cược: ${Number(tripleBet).toLocaleString('vi-VN')} đ` : '';
+    this.el.taiUserBet.textContent = taiBet > 0 ? `${Number(taiBet).toLocaleString('vi-VN')} đ` : '';
+    this.el.xiuUserBet.textContent = xiuBet > 0 ? `${Number(xiuBet).toLocaleString('vi-VN')} đ` : '';
+    this.el.tripleUserBet.textContent = tripleBet > 0 ? `${Number(tripleBet).toLocaleString('vi-VN')} đ` : '';
   }
 
   addBalance(amount) {
