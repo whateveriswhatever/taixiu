@@ -2,105 +2,73 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TÀI XỈU HOÀNG GIA - Trò Chơi Dân Gian Đẳng Cấp</title>
   <meta name="description" content="Trò chơi Tài Xỉu trực tuyến mang phong cách hoàng gia truyền thống Việt Nam với cơ chế nặn bát 3D chân thực, thuật toán minh bạch Provably Fair và hệ thống soi cầu đỉnh cao." />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- Thanh chạy chữ vinh danh người thắng lớn -->
-  <div class="marquee-bar">
-    <div id="bigwin-marquee" class="marquee-track">
-      <div class="marquee-content">
-        👑 Chào mừng quý khách đến với sàn <b>TÀI XỈU HOÀNG GIA</b> - Sòng bạc dân gian số 1 Việt Nam! ● Chúc mừng người chơi <b>[HoangLong_99]</b> vừa trúng lớn <b>+45.000.000 đ</b> cửa TÀI!
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-10 8l-7 2 1-5a9 8 0 1 1 16-5M8 11h.1M12 11h.1M16 11h.1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19v-6m5 6V6m6 13v-9m5 9V3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20a7 6 0 0 1 14 0M17 5q6 3 0 6M18 14q4 1 4 6"/></symbol>
+    <symbol id="i-rebet" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 6l5 4 5-7 5 7 5-4-3 11H5zM6 21h12"/></symbol>
+    <symbol id="i-horn" viewBox="0 0 24 24"><path d="M3 9h6l11-5v16L9 15H3zM9 9v6M6 15l2 6h3l-2-6"/></symbol>
+  </svg>
+  <header>
+    <div class="app-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i></i><i></i></span>
+        <div><h1>TÀI XỈU</h1><small>HOÀNG GIA</small></div>
       </div>
-    </div>
-  </div>
-
-  <!-- Header Thanh Điều Khiển VIP -->
-  <header class="app-header">
-    <div class="brand-logo">
-      <span class="brand-icon">🎲</span>
-      <div>
-        <h1 class="brand-title">TÀI XỈU</h1>
-        <span class="brand-sub">HOÀNG GIA 3D</span>
+      <span class="demo">Chơi thử</span>
+      <div class="profile">
+        <span id="user-vip" class="badge-vip"></span>
+        <span id="user-name"></span>
       </div>
-    </div>
-
-    <div class="user-profile-bar">
-      <div class="avatar-frame">
-        <span class="avatar-img">🐲</span>
-        <span id="user-vip" class="badge-vip">VIP 5</span>
+      <div class="wallet">
+        <span id="user-balance"></span>
+        <button id="btn-deposit" aria-label="Nạp tiền chơi thử" title="Nạp tiền chơi thử">+</button>
       </div>
-
-      <div class="user-info">
-        <span id="user-name" class="user-name">ĐạiGia_VN88</span>
-        <div class="user-balance-box">
-          <span style="font-size: 13px;">💰</span>
-          <span id="user-balance" class="user-balance">10.000.000 đ</span>
-        </div>
-      </div>
-
-      <button id="btn-deposit" class="btn-header btn-deposit">
-        <span>+</span> <span>Nạp Tiền</span>
-      </button>
-
-      <button id="btn-sound" class="btn-header" title="Bật/Tắt âm thanh">
-        🔊 <span class="hidden sm:inline">Âm Thanh</span>
-      </button>
-
-      <button id="btn-rules" class="btn-header" title="Hướng dẫn luật chơi">
-        📖 <span class="hidden sm:inline">Luật Chơi</span>
-      </button>
-
-      <button id="btn-history" class="btn-header" title="Lịch sử cược">
-        📜 <span class="hidden sm:inline">Lịch Sử</span>
-      </button>
+      <button class="tool" id="btn-sound" title="Âm thanh" aria-label="Âm thanh"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+      <button class="tool" id="btn-rules" title="Luật chơi" aria-label="Luật chơi"><svg class="icon" aria-hidden="true"><use href="#i-rules"/></svg></button>
+      <button class="tool" id="btn-history" title="Lịch sử cược" aria-label="Lịch sử cược"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></button>
     </div>
   </header>
 
-  <!-- Khu Vực Chính (Bàn Chơi & Chat) -->
+  <div class="news">
+    <svg class="icon" aria-hidden="true"><use href="#i-horn"/></svg>
+    <div id="bigwin-marquee">
+      <div class="marquee-content">Chào mừng đến với <b>Tài Xỉu Hoàng Gia</b>　✦　Chọn phỉnh rồi chạm vào cửa Tài, Xỉu hoặc Bão để đặt cược　✦　Chúc bạn may mắn!</div>
+    </div>
+  </div>
+
   <main class="main-stage">
-    
-    <!-- BÀN CHƠI TÀI XỈU -->
-    <section class="game-table-card">
-      
-      <!-- Thông tin phiên cược -->
+    <section class="game-table-card" aria-label="Bàn tài xỉu">
       <div class="table-header">
-        <div class="round-info-pill">
-          <span style="color: #ffd700; font-weight: 800;">PHIÊN</span>
-          <span id="round-id-text" style="font-weight: 900; color: #fff;">#108521</span>
-          <span id="round-status-badge" class="status-badge badge-betting">MỞ ĐẶT CƯỢC</span>
-        </div>
-
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <div id="btn-fairness" class="fairness-indicator" title="Kiểm tra mã băm Provably Fair">
-            <span>🛡️</span>
-            <span>Hash: <b id="server-seed-hash-short">a8b9...f102</b></span>
-          </div>
-
-          <button id="btn-toggle-squeeze" class="btn-header" style="padding: 4px 10px; font-size: 11px;">
-            <span id="squeeze-status-label">Nặn Bát: BẬT</span>
-          </button>
-        </div>
+        <button id="btn-fairness" title="Kiểm chứng kết quả">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> <span id="server-seed-hash-short"></span>
+        </button>
+        <strong>Phiên <span id="round-id-text"></span></strong>
+        <button id="btn-toggle-squeeze">
+          <span id="squeeze-status-label">Nặn bát</span><i></i>
+        </button>
       </div>
-
-      <!-- KHU VỰC BÁT ĐĨA ÚP & ĐỒNG HỒ TRUNG TÂM -->
       <div class="center-arena">
-        
-        <!-- Đồng hồ đếm ngược tiến trình tròn LED -->
-        <div class="countdown-box">
-          <svg class="countdown-svg" viewBox="0 0 100 100">
-            <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
-            <circle id="countdown-ring" class="circle-progress" cx="50" cy="50" r="45"></circle>
-          </svg>
-          <span id="countdown-number" class="countdown-digits">35</span>
-        </div>
 
         <!-- Mâm Đĩa Sứ và Bát Vàng Long Phụng -->
         <div class="plate-bowl-assembly">
-          
+
           <!-- Đĩa sứ viền hoa sen -->
           <div id="game-plate" class="game-plate">
             <!-- 3 Xúc xắc 3D chuẩn Việt Nam -->
@@ -109,18 +77,24 @@
 
           <!-- Chiếc Bát Vàng Rồng úp trên đĩa (Có thể kéo nặn) -->
           <div id="game-bowl" class="game-bowl" title="Nhấp và kéo để nặn xúc xắc!">
-            <div class="bowl-knob"></div>
-            <div class="bowl-dragon-pattern"></div>
+            <div class="countdown-box">
+              <svg class="countdown-svg" viewBox="0 0 100 100">
+                <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                <circle id="countdown-ring" class="circle-progress" cx="50" cy="50" r="45"></circle>
+              </svg>
+              <span id="countdown-number" class="countdown-digits">35</span>
+            </div>
           </div>
 
           <!-- Thanh hướng dẫn nặn bát khi hết giờ cược -->
           <div id="squeeze-guide" class="squeeze-guide">
-            <span class="squeeze-guide-text">👆 Chạm & Kéo Bát Để NẶN</span>
-            <button id="btn-quick-open" class="btn-quick-open">Mở Nhanh</button>
+            <span class="squeeze-guide-text">Kéo để nặn bát</span>
+            <button id="btn-quick-open" class="btn-quick-open">Mở nhanh</button>
           </div>
 
         </div>
 
+        <span id="round-status-badge" class="status-badge badge-betting" role="status"></span>
         <!-- Banner kết quả phiên nhảy ra khi mở bát -->
         <div id="result-banner" class="result-banner">
           <div id="result-text"></div>
@@ -128,96 +102,57 @@
 
       </div>
 
-      <!-- HAI CỬA CƯỢC CHÍNH: TÀI & XỈU + CỬA BÃO Ở GIỮA -->
+
       <div class="betting-grid">
-        
-        <!-- CỬA XỈU (4 - 10) -->
-        <div id="bet-area-xiu" class="bet-door door-xiu">
-          <div class="door-title">XỈU</div>
-          <div class="door-score-range">4 - 10</div>
-          <div class="door-rate">Tỷ Lệ 1 : 1</div>
-
-          <div class="door-live-stats">
-            <span id="xiu-money" class="live-money">295.800.000 đ</span>
-            <span id="xiu-players" class="live-players">1.310 người cược</span>
-          </div>
-
-          <div id="xiu-user-bet" class="user-bet-badge"></div>
-        </div>
-
-        <!-- CỬA BÃO BẤT KỲ (TRIPLE) -->
-        <div id="bet-area-triple" class="bet-door door-triple">
-          <div style="font-size: 22px;">👑</div>
-          <div class="door-title">BÃO</div>
-          <div class="door-score-range" style="font-size: 11px;">3 MẶT GIỐNG NHAU</div>
-          <div class="door-rate">1 : 30</div>
-          <div id="triple-user-bet" class="user-bet-badge" style="margin-top: 10px;"></div>
-        </div>
-
-        <!-- CỬA TÀI (11 - 17) -->
-        <div id="bet-area-tai" class="bet-door door-tai">
-          <div class="door-title">TÀI</div>
-          <div class="door-score-range">11 - 17</div>
-          <div class="door-rate">Tỷ Lệ 1 : 1</div>
-
-          <div class="door-live-stats">
-            <span id="tai-money" class="live-money">320.500.000 đ</span>
-            <span id="tai-players" class="live-players">1.420 người cược</span>
-          </div>
-
-          <div id="tai-user-bet" class="user-bet-badge"></div>
-        </div>
-
-      </div>
-
-      <!-- BĂNG CHUYỀN PHỈNH CƯỢC -->
-      <div class="chips-section">
-        <div id="chips-track" class="chips-track">
-          <!-- Render tự động bởi app.js -->
-        </div>
-
-        <div class="bet-action-bar">
-          <button id="btn-rebet" class="btn-action">🔄 Cược Lại</button>
-          <button id="btn-double" class="btn-action btn-double">✖️2 Gấp Đôi</button>
-          <button id="btn-allin" class="btn-action btn-allin">⚡ Tất Tay</button>
-          <button id="btn-clear" class="btn-action">🗑️ Hủy Cược</button>
-        </div>
-      </div>
-
-      <!-- THANH MINI SOI CẦU DƯỚI BÀN CƯỢC -->
-      <div class="mini-soicau-section">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 11px; font-weight: 800; color: #ffd700; white-space: nowrap;">SOI CẦU:</span>
-          <div id="mini-soicau-bar" style="display: flex; align-items: center; gap: 10px;"></div>
-        </div>
-
-        <button id="btn-soicau-modal" class="btn-header" style="flex-shrink: 0; background: var(--gold-gradient); color: #000; border-color: #ffd700;">
-          📊 Bảng Phân Tích Cầu
+        <button id="bet-area-tai" class="bet-door door-tai">
+          <span class="door-title">TÀI</span>
+          <span class="range">11–17 điểm · 1:1</span>
+          <strong id="tai-money"></strong>
+          <span class="players"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span id="tai-players"></span></span>
+          <span class="user-bet-badge" id="tai-user-bet"></span>
+        </button>
+        <button id="bet-area-triple" class="bet-door door-triple">
+          <svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>
+          <span class="door-title">BÃO</span>
+          <span class="range">3 mặt trùng</span>
+          <strong>1:30</strong>
+          <span class="user-bet-badge" id="triple-user-bet"></span>
+        </button>
+        <button id="bet-area-xiu" class="bet-door door-xiu">
+          <span class="door-title">XỈU</span>
+          <span class="range">4–10 điểm · 1:1</span>
+          <strong id="xiu-money"></strong>
+          <span class="players"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span id="xiu-players"></span></span>
+          <span class="user-bet-badge" id="xiu-user-bet"></span>
         </button>
       </div>
-
+      <div class="chips-section">
+        <div id="chips-track" class="chips-track" aria-label="Chọn phỉnh"></div>
+        <div class="bet-action-bar">
+          <button id="btn-rebet"><svg class="icon" aria-hidden="true"><use href="#i-rebet"/></svg> Cược lại</button>
+          <button id="btn-double"><b>×2</b> Gấp đôi</button>
+          <button id="btn-allin"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Tất tay</button>
+          <button id="btn-clear"><svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg> Hủy cược</button>
+        </div>
+      </div>
+      <div class="mini-soicau-section">
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> Soi cầu</h2>
+        <div id="mini-soicau-bar"></div>
+        <button id="btn-soicau-modal">Chi tiết ›</button>
+      </div>
     </section>
 
-    <!-- KHUNG CHAT CỘNG ĐỒNG BÊN PHẢI -->
     <aside class="side-chat-panel">
       <div class="chat-header">
-        <div class="chat-header-title">
-          <span>💬</span>
-          <span>TÁN GẪU TRỰC TIẾP</span>
-        </div>
-        <span style="font-size: 11px; color: #4ade80; font-weight: 700;">● 2.845 Online</span>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Trò chuyện</h2>
+        <span>Mô phỏng</span>
       </div>
-
-      <div id="chat-messages" class="chat-messages-area">
-        <!-- Tin nhắn sinh ra tự động bởi chat.js -->
-      </div>
-
+      <div id="chat-messages" class="chat-messages-area" role="log"></div>
       <div class="chat-input-bar">
-        <input id="chat-input" type="text" class="chat-input" placeholder="Nhập tin nhắn..." maxlength="120" />
-        <button id="btn-chat-send" class="btn-chat-send">GỬI</button>
+        <input id="chat-input" aria-label="Tin nhắn" placeholder="Nhập tin nhắn..." maxlength="120" />
+        <button id="btn-chat-send" aria-label="Gửi"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
       </div>
     </aside>
-
   </main>
 
   <!-- POPUP THẮNG TIỀN (WIN POPUP CELEBRATION) -->
@@ -327,7 +262,7 @@
           <li><b>Cửa XỈU:</b> Tổng điểm từ <b>4 đến 10</b>. Tỷ lệ ăn <b>1 : 1</b>.</li>
           <li><b>Cửa TÀI:</b> Tổng điểm từ <b>11 đến 17</b>. Tỷ lệ ăn <b>1 : 1</b>.</li>
           <li>
-            <b>BÃO (3 viên cùng điểm):</b> Nếu ra 3 mặt giống nhau (ví dụ 1-1-1 hoặc 6-6-6), cả hai cửa Tài và Xỉu đều thua theo luật nhà cái.
+            <b>BÃO (3 viên cùng điểm):</b> Nếu ra 3 mặt trùng (ví dụ 1-1-1 hoặc 6-6-6), cả hai cửa Tài và Xỉu đều thua theo luật nhà cái.
             Người cược cửa <b>BÃO BẤT KỲ</b> sẽ ăn với tỷ lệ cực lớn <b>1 : 30</b>!
           </li>
         </ul>
