@@ -110,6 +110,6 @@ stateDiagram-v2
 | **Auth Service** | FastAPI, SQLAlchemy, JWT, Bcrypt | Đăng ký, đăng nhập, cấp Access/Refresh Token, xác thực người dùng. |
 | **Wallet Service** | FastAPI, PostgreSQL (Ledger) | Quản lý ví, nạp/rút tiền, hold số dư khi cược, credit tiền khi thắng. |
 | **Game Service** | FastAPI / Python Asyncio Worker | Quản lý logic phiên, thuật toán xúc xắc, nhận cược, tính tiền thắng. |
-| **Realtime Service**| FastAPI WebSocket / Node.js WebSocket | Nhận kết nối người chơi, broadcast countdown, tiền cược live, kết quả. |
+| **Realtime Service**| FastAPI WebSocket, Redis Pub/Sub | Nhận kết nối người chơi, broadcast countdown, tiền cược live, kết quả xí ngầu. Xem chi tiết tại [realtime-service-design.md](file:///home/admin/taixiu/architecture/realtime-service-design.md). |
 | **History Service** | FastAPI, Redis, ClickHouse/PostgreSQL | Cung cấp dữ liệu soi cầu (chuỗi bệt, tài xỉu xen kẽ), lịch sử cược cá nhân. |
 

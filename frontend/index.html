@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TÀI XỈU HOÀNG GIA - Trò Chơi Dân Gian Đẳng Cấp</title>
+  <meta name="description" content="Trò chơi Tài Xỉu trực tuyến mang phong cách hoàng gia truyền thống Việt Nam với cơ chế nặn bát 3D chân thực, thuật toán minh bạch Provably Fair và hệ thống soi cầu đỉnh cao." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Thanh chạy chữ vinh danh người thắng lớn -->
+  <div class="marquee-bar">
+    <div id="bigwin-marquee" class="marquee-track">
+      <div class="marquee-content">
+        👑 Chào mừng quý khách đến với sàn <b>TÀI XỈU HOÀNG GIA</b> - Sòng bạc dân gian số 1 Việt Nam! ● Chúc mừng người chơi <b>[HoangLong_99]</b> vừa trúng lớn <b>+45.000.000 đ</b> cửa TÀI!
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Thanh Điều Khiển VIP -->
+  <header class="app-header">
+    <div class="brand-logo">
+      <span class="brand-icon">🎲</span>
+      <div>
+        <h1 class="brand-title">TÀI XỈU</h1>
+        <span class="brand-sub">HOÀNG GIA 3D</span>
+      </div>
+    </div>
+
+    <div class="user-profile-bar">
+      <div class="avatar-frame">
+        <span class="avatar-img">🐲</span>
+        <span id="user-vip" class="badge-vip">VIP 5</span>
+      </div>
+
+      <div class="user-info">
+        <span id="user-name" class="user-name">ĐạiGia_VN88</span>
+        <div class="user-balance-box">
+          <span style="font-size: 13px;">💰</span>
+          <span id="user-balance" class="user-balance">10.000.000 đ</span>
+        </div>
+      </div>
+
+      <button id="btn-deposit" class="btn-header btn-deposit">
+        <span>+</span> <span>Nạp Tiền</span>
+      </button>
+
+      <button id="btn-sound" class="btn-header" title="Bật/Tắt âm thanh">
+        🔊 <span class="hidden sm:inline">Âm Thanh</span>
+      </button>
+
+      <button id="btn-rules" class="btn-header" title="Hướng dẫn luật chơi">
+        📖 <span class="hidden sm:inline">Luật Chơi</span>
+      </button>
+
+      <button id="btn-history" class="btn-header" title="Lịch sử cược">
+        📜 <span class="hidden sm:inline">Lịch Sử</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Khu Vực Chính (Bàn Chơi & Chat) -->
+  <main class="main-stage">
+    
+    <!-- BÀN CHƠI TÀI XỈU -->
+    <section class="game-table-card">
+      
+      <!-- Thông tin phiên cược -->
+      <div class="table-header">
+        <div class="round-info-pill">
+          <span style="color: #ffd700; font-weight: 800;">PHIÊN</span>
+          <span id="round-id-text" style="font-weight: 900; color: #fff;">#108521</span>
+          <span id="round-status-badge" class="status-badge badge-betting">MỞ ĐẶT CƯỢC</span>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <div id="btn-fairness" class="fairness-indicator" title="Kiểm tra mã băm Provably Fair">
+            <span>🛡️</span>
+            <span>Hash: <b id="server-seed-hash-short">a8b9...f102</b></span>
+          </div>
+
+          <button id="btn-toggle-squeeze" class="btn-header" style="padding: 4px 10px; font-size: 11px;">
+            <span id="squeeze-status-label">Nặn Bát: BẬT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KHU VỰC BÁT ĐĨA ÚP & ĐỒNG HỒ TRUNG TÂM -->
+      <div class="center-arena">
+        
+        <!-- Đồng hồ đếm ngược tiến trình tròn LED -->
+        <div class="countdown-box">
+          <svg class="countdown-svg" viewBox="0 0 100 100">
+            <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+            <circle id="countdown-ring" class="circle-progress" cx="50" cy="50" r="45"></circle>
+          </svg>
+          <span id="countdown-number" class="countdown-digits">35</span>
+        </div>
+
+        <!-- Mâm Đĩa Sứ và Bát Vàng Long Phụng -->
+        <div class="plate-bowl-assembly">
+          
+          <!-- Đĩa sứ viền hoa sen -->
+          <div id="game-plate" class="game-plate">
+            <!-- 3 Xúc xắc 3D chuẩn Việt Nam -->
+            <div id="dice-container" class="dice-container"></div>
+          </div>
+
+          <!-- Chiếc Bát Vàng Rồng úp trên đĩa (Có thể kéo nặn) -->
+          <div id="game-bowl" class="game-bowl" title="Nhấp và kéo để nặn xúc xắc!">
+            <div class="bowl-knob"></div>
+            <div class="bowl-dragon-pattern"></div>
+          </div>
+
+          <!-- Thanh hướng dẫn nặn bát khi hết giờ cược -->
+          <div id="squeeze-guide" class="squeeze-guide">
+            <span class="squeeze-guide-text">👆 Chạm & Kéo Bát Để NẶN</span>
+            <button id="btn-quick-open" class="btn-quick-open">Mở Nhanh</button>
+          </div>
+
+        </div>
+
+        <!-- Banner kết quả phiên nhảy ra khi mở bát -->
+        <div id="result-banner" class="result-banner">
+          <div id="result-text"></div>
+        </div>
+
+      </div>
+
+      <!-- HAI CỬA CƯỢC CHÍNH: TÀI & XỈU + CỬA BÃO Ở GIỮA -->
+      <div class="betting-grid">
+        
+        <!-- CỬA XỈU (4 - 10) -->
+        <div id="bet-area-xiu" class="bet-door door-xiu">
+          <div class="door-title">XỈU</div>
+          <div class="door-score-range">4 - 10</div>
+          <div class="door-rate">Tỷ Lệ 1 : 1</div>
+
+          <div class="door-live-stats">
+            <span id="xiu-money" class="live-money">295.800.000 đ</span>
+            <span id="xiu-players" class="live-players">1.310 người cược</span>
+          </div>
+
+          <div id="xiu-user-bet" class="user-bet-badge"></div>
+        </div>
+
+        <!-- CỬA BÃO BẤT KỲ (TRIPLE) -->
+        <div id="bet-area-triple" class="bet-door door-triple">
+          <div style="font-size: 22px;">👑</div>
+          <div class="door-title">BÃO</div>
+          <div class="door-score-range" style="font-size: 11px;">3 MẶT GIỐNG NHAU</div>
+          <div class="door-rate">1 : 30</div>
+          <div id="triple-user-bet" class="user-bet-badge" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- CỬA TÀI (11 - 17) -->
+        <div id="bet-area-tai" class="bet-door door-tai">
+          <div class="door-title">TÀI</div>
+          <div class="door-score-range">11 - 17</div>
+          <div class="door-rate">Tỷ Lệ 1 : 1</div>
+
+          <div class="door-live-stats">
+            <span id="tai-money" class="live-money">320.500.000 đ</span>
+            <span id="tai-players" class="live-players">1.420 người cược</span>
+          </div>
+
+          <div id="tai-user-bet" class="user-bet-badge"></div>
+        </div>
+
+      </div>
+
+      <!-- BĂNG CHUYỀN PHỈNH CƯỢC -->
+      <div class="chips-section">
+        <div id="chips-track" class="chips-track">
+          <!-- Render tự động bởi app.js -->
+        </div>
+
+        <div class="bet-action-bar">
+          <button id="btn-rebet" class="btn-action">🔄 Cược Lại</button>
+          <button id="btn-double" class="btn-action btn-double">✖️2 Gấp Đôi</button>
+          <button id="btn-allin" class="btn-action btn-allin">⚡ Tất Tay</button>
+          <button id="btn-clear" class="btn-action">🗑️ Hủy Cược</button>
+        </div>
+      </div>
+
+      <!-- THANH MINI SOI CẦU DƯỚI BÀN CƯỢC -->
+      <div class="mini-soicau-section">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 11px; font-weight: 800; color: #ffd700; white-space: nowrap;">SOI CẦU:</span>
+          <div id="mini-soicau-bar" style="display: flex; align-items: center; gap: 10px;"></div>
+        </div>
+
+        <button id="btn-soicau-modal" class="btn-header" style="flex-shrink: 0; background: var(--gold-gradient); color: #000; border-color: #ffd700;">
+          📊 Bảng Phân Tích Cầu
+        </button>
+      </div>
+
+    </section>
+
+    <!-- KHUNG CHAT CỘNG ĐỒNG BÊN PHẢI -->
+    <aside class="side-chat-panel">
+      <div class="chat-header">
+        <div class="chat-header-title">
+          <span>💬</span>
+          <span>TÁN GẪU TRỰC TIẾP</span>
+        </div>
+        <span style="font-size: 11px; color: #4ade80; font-weight: 700;">● 2.845 Online</span>
+      </div>
+
+      <div id="chat-messages" class="chat-messages-area">
+        <!-- Tin nhắn sinh ra tự động bởi chat.js -->
+      </div>
+
+      <div class="chat-input-bar">
+        <input id="chat-input" type="text" class="chat-input" placeholder="Nhập tin nhắn..." maxlength="120" />
+        <button id="btn-chat-send" class="btn-chat-send">GỬI</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- POPUP THẮNG TIỀN (WIN POPUP CELEBRATION) -->
+  <div id="win-popup" class="win-popup">
+    <div style="font-size: 40px; margin-bottom: 4px;">🎉 🏆 💰</div>
+    <div class="win-title">CHÚC MỪNG CHIẾN THẮNG!</div>
+    <div id="win-amount-text" class="win-amount">+100.000 đ</div>
+    <div style="font-size: 12px; color: #fef08a; margin-top: 4px;">Đã cộng vào ví của bạn</div>
+  </div>
+
+  <!-- =========================================================================
+       CÁC MODAL HỆ THỐNG
+       ========================================================================= -->
+
+  <!-- Modal 1: Nạp Tiền Demo -->
+  <div id="modal-deposit" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title">💰 NẠP TIỀN TRẢI NGHIỆM MIỄN PHÍ</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p style="color: #ddd; margin-bottom: 16px;">
+          Chọn gói tiền trải nghiệm demo để thỏa sức giải trí cùng bàn cược Tài Xỉu Hoàng Gia:
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn-header btn-quick-deposit" data-amount="100000" style="padding: 12px; justify-content: center; font-size: 14px;">
+            +100.000 đ
+          </button>
+          <button class="btn-header btn-quick-deposit" data-amount="500000" style="padding: 12px; justify-content: center; font-size: 14px;">
+            +500.000 đ
+          </button>
+          <button class="btn-header btn-quick-deposit" data-amount="2000000" style="padding: 12px; justify-content: center; font-size: 14px;">
+            +2.000.000 đ
+          </button>
+          <button class="btn-header btn-quick-deposit" data-amount="10000000" style="padding: 12px; justify-content: center; font-size: 14px; background: var(--gold-gradient); color: #000;">
+            +10.000.000 đ (VIP)
+          </button>
+          <button class="btn-header btn-quick-deposit" data-amount="50000000" style="grid-column: 1 / -1; padding: 14px; justify-content: center; font-size: 15px; background: linear-gradient(135deg, #ef4444, #991b1b); color: #fff;">
+            👑 GÓI ĐẠI GIA (+50.000.000 đ)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Bảng Phân Tích Soi Cầu Chi Tiết -->
+  <div id="modal-soicau" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="max-width: 780px;">
+      <div class="modal-header">
+        <div class="modal-title">📊 BẢNG SOI CẦU TÀI XỈU CAO CẤP</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-content soicau-modal-body">
+        <!-- Render động bởi soicau.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Lịch Sử Đặt Cược -->
+  <div id="modal-history" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="max-width: 760px;">
+      <div class="modal-header">
+        <div class="modal-title">📜 LỊCH SỬ ĐẶT CƯỢC CỦA BẠN</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid rgba(245, 197, 24, 0.4); color: var(--gold-light); font-size: 12px;">
+              <th class="py-2 px-3">MÃ PHIÊN</th>
+              <th class="py-2 px-3">THỜI GIAN</th>
+              <th class="py-2 px-3">CỬA CƯỢC</th>
+              <th class="py-2 px-3">KẾT QUẢ</th>
+              <th class="py-2 px-3">TIỀN THẮNG/THUA</th>
+              <th class="py-2 px-3">TRẠNG THÁI</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body">
+            <!-- Render bởi app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Hướng Dẫn Luật Chơi -->
+  <div id="modal-rules" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <div class="modal-title">📖 LUẬT CHƠI & TỶ LỆ TRẢ THƯỞNG TÀI XỈU</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <h4 style="color: #ffd700; margin-bottom: 6px;">1. Dụng cụ & Điểm số</h4>
+        <p style="margin-bottom: 12px; color: #ddd;">
+          Trò chơi sử dụng <b>3 viên xí ngầu (xúc xắc) 6 mặt</b> (từ 1 đến 6). Tổng điểm 3 mặt dao động từ <b>3 đến 18</b>.
+        </p>
+
+        <h4 style="color: #ffd700; margin-bottom: 6px;">2. Các Cửa Cược & Tỷ Lệ Ăn</h4>
+        <ul style="margin-left: 20px; margin-bottom: 14px; color: #eee; display: flex; flex-direction: column; gap: 6px;">
+          <li><b>Cửa XỈU:</b> Tổng điểm từ <b>4 đến 10</b>. Tỷ lệ ăn <b>1 : 1</b>.</li>
+          <li><b>Cửa TÀI:</b> Tổng điểm từ <b>11 đến 17</b>. Tỷ lệ ăn <b>1 : 1</b>.</li>
+          <li>
+            <b>BÃO (3 viên cùng điểm):</b> Nếu ra 3 mặt giống nhau (ví dụ 1-1-1 hoặc 6-6-6), cả hai cửa Tài và Xỉu đều thua theo luật nhà cái.
+            Người cược cửa <b>BÃO BẤT KỲ</b> sẽ ăn với tỷ lệ cực lớn <b>1 : 30</b>!
+          </li>
+        </ul>
+
+        <h4 style="color: #ffd700; margin-bottom: 6px;">3. Cơ Chế Nặn Bát</h4>
+        <p style="color: #ddd;">
+          Sau khi hết giờ đặt cược, xúc xắc được xóc trong chiếc bát đậy kín. Quý khách có thể tự tay dùng chuột hoặc ngón tay để <b>kéo hé mở chiếc bát</b> từ từ, nặn từng chấm xí ngầu để trải nghiệm trọn vẹn sự hồi hộp của sới bạc dân gian!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Kiểm Chứng Minh Bạch (Provably Fair) -->
+  <div id="modal-fairness" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-title">🛡️ CÔNG CỤ MINH BẠCH PROVABLY FAIR</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p style="color: #ccc; margin-bottom: 14px;">
+          Hệ thống cam kết tính công bằng tuyệt đối: Mã băm <b>SHA-256</b> của kết quả được công khai TRƯỚC khi phiên bắt đầu. Sau khi mở bát, Server Seed được công bố để bạn tự tính toán và kiểm chứng.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+          <div>
+            <label style="font-size: 11px; font-weight: 700; color: #ffd700;">Server Seed Hash (Đã công khai trước phiên):</label>
+            <input id="pf-server-hash" type="text" readonly class="chat-input" style="width: 100%; font-family: monospace; font-size: 11px; margin-top: 3px;" />
+          </div>
+
+          <div>
+            <label style="font-size: 11px; font-weight: 700; color: #4ade80;">Server Seed (Công bố sau khi mở bát):</label>
+            <input id="pf-server-seed" type="text" class="chat-input" style="width: 100%; font-family: monospace; font-size: 11px; margin-top: 3px;" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 11px; font-weight: 700; color: #ddd;">Client Seed:</label>
+              <input id="pf-client-seed" type="text" class="chat-input" style="width: 100%; font-family: monospace; font-size: 11px; margin-top: 3px;" />
+            </div>
+            <div>
+              <label style="font-size: 11px; font-weight: 700; color: #ddd;">Mã Phiên (Nonce):</label>
+              <input id="pf-nonce" type="text" class="chat-input" style="width: 100%; font-family: monospace; font-size: 11px; margin-top: 3px;" />
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-verify-pf" class="btn-header" style="width: 100%; padding: 10px; justify-content: center; background: var(--gold-gradient); color: #000; font-size: 13px; font-weight: 800; border-color: #ffd700;">
+          🔍 KIỂM CHỨNG KẾT QUẢ NGAY
+        </button>
+
+        <div id="pf-calc-result" style="margin-top: 14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NẠP CÁC SCRIPT HỆ THỐNG -->
+  <script src="js/audio.js"></script>
+  <script src="js/dice.js"></script>
+  <script src="js/bowl.js"></script>
+  <script src="js/soicau.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/provably-fair.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

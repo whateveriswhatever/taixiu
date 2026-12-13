@@ -1,6 +1,60 @@
-# Hệ Thống Microservices Game Tài Xỉu (Sic Bo Web Platform)
+# 🎲 Nền Tảng Trò Chơi Tài Xỉu Hoàng Gia (Vietnamese Style Sic Bo Web Platform)
 
-Hệ thống backend microservices hiệu năng cao phục vụ trò chơi Tài Xỉu trực tuyến, hỗ trợ nhiều người chơi thời gian thực với độ trễ thấp và tính minh bạch công bằng (Provably Fair).
+Hệ thống ứng dụng web và cụm microservices hiệu năng cao phục vụ trò chơi **Tài Xỉu trực tuyến**, được thiết kế giao diện và trải nghiệm tương tác đậm chất **truyền thống của người Việt Nam** (phong cách bàn cược hoàng gia đỏ - vàng rồng, cơ chế nặn bát 3D hồi hộp, hệ thống soi cầu bệt/bảng vị chuyên nghiệp, âm thanh Web Audio chân thực và thuật toán minh bạch công bằng Provably Fair).
+
+---
+
+## 🌟 Các Tính Năng Đậm Phong Cách Việt Nam
+
+1. **Giao Diện Đỏ Hoàng Gia - Rồng Vàng - Kim Tuyến**:
+   - Tông màu đen huyền bí kết hợp đỏ son và viền vàng kim sang trọng chuẩn sòng bạc VIP.
+   - Bát Vàng Long Phụng úp trên đĩa sứ viền hoa sen chạm nổi 3D.
+2. **Cơ Chế NẶN BÁT Tương Tác 3D (Interactive Squeeze)**:
+   - Cho phép người chơi dùng chuột hoặc chạm vuốt cảm ứng trên điện thoại để **kéo hé mở chiếc bát** từ mọi hướng.
+   - Cảm nhận sự hồi hộp tột độ khi nặn từng nút xí ngầu (nhất đỏ, nút đen...).
+   - Có tùy chọn **Bật/Tắt nặn** và nút **Mở Nhanh** tùy theo phong cách chơi.
+3. **Bộ 3 Xí Ngầu Chuẩn Việt Nam**:
+   - Mặt 1: Điểm đỏ to chính giữa (**Nhất đỏ**).
+   - Mặt 4: 4 chấm đỏ cân xứng.
+   - Mặt 2, 3, 5, 6: Các chấm đen bóng bẩy đổ bóng 3D chân thực.
+4. **Hệ Thống Bàn Cược & Phỉnh Chuẩn Mệnh Giá**:
+   - Cửa **TÀI** (11 - 17, Tỷ lệ 1:1) và **XỈU** (4 - 10, Tỷ lệ 1:1) cực đại hiển thị nhảy số tiền và người cược thời gian thực.
+   - Cửa **BÃO BẤT KỲ** (1:30) và **BÃO CỤ THỂ** (1:180).
+   - Dàn phỉnh cược casino: `1K`, `5K`, `10K`, `50K`, `100K`, `500K`, `1M`, `5M`, `10M`.
+   - Các nút thao tác nhanh: **Cược Lại**, **Gấp Đôi (x2)**, **Tất Tay (All-in)**, **Hủy Cược**.
+5. **Hệ Thống SOI CẦU Đẳng Cấp**:
+   - Thanh hạt mini dưới bàn cược cập nhật ngay lập tức kết quả từng phiên.
+   - Bảng Soi Cầu Chi Tiết: **Bảng Vị** (6 hàng x 15 cột), **Cầu Đường Thẳng / Cầu Bệt** (Big Road), **Biểu Đồ Biến Thiên Điểm Số** (3 - 18) có đường trung bình 10.5.
+   - Thống kê tỷ lệ % Tài / Xỉu, chuỗi bệt dài nhất và thuật toán gợi ý xu hướng cầu.
+6. **Khung Chat Trực Tuyến & Thông Báo Nổ Thưởng**:
+   - Khung chat mô phỏng cộng đồng game thủ Việt sôi động với danh hiệu VIP 1 - VIP 8, Đại Gia.
+   - Người chơi có thể tự gõ chat và tương tác trực tiếp.
+   - Thanh chạy chữ vàng vinh danh những người chơi thắng lớn.
+7. **Âm Thanh Chân Thực (Web Audio API Thuần)**:
+   - Tiếng lắc xúc xắc xóc bát giòn tan, tiếng đặt phỉnh casino, tiếng đồng hồ tích tắc 5s cuối, tiếng mở bát lướt gió và âm vang hợp âm nổ hũ khi chiến thắng.
+8. **Minh Bạch Tuyệt Đối (Provably Fair HMAC-SHA256)**:
+   - Công khai mã băm `server_seed_hash` trước khi cược.
+   - Công cụ xác minh tích hợp giúp người chơi tự kiểm tra tính ngẫu nhiên sau phiên.
+
+---
+
+## 🚀 Khởi Chạy Nhanh Ứng Dụng Web
+
+### Cách 1: Chạy Web Server Hợp Nhất (Khuyên Dùng)
+
+```bash
+# Kích hoạt môi trường và khởi động server (Port 8000)
+/home/admin/taixiu/.venv/bin/python server.py
+
+# Truy cập trình duyệt:
+# http://localhost:8000
+```
+
+### Cách 2: Mở Trực Tiếp File HTML
+
+Giao diện frontend được tối ưu hóa để có thể mở và hoạt động độc lập ngay cả khi không có mạng hoặc chưa bật backend:
+- Mở file [frontend/index.html](file:///home/admin/taixiu/frontend/index.html) bằng bất kỳ trình duyệt nào.
+- Ứng dụng sẽ tự động kích hoạt engine Provably Fair nội bộ, mô phỏng đầy đủ vòng lặp đặt cược, nặn bát và chat cộng đồng!
 
 ---
 
@@ -8,6 +62,19 @@ Hệ thống backend microservices hiệu năng cao phục vụ trò chơi Tài 
 
 ```
 taixiu/
+├── frontend/                      # Ứng dụng Web Tài Xỉu Hoàng Gia (HTML5/CSS3/ES6+)
+│   ├── index.html                 # Giao diện chính bàn cược, modal, chat & soi cầu
+│   ├── css/
+│   │   └── style.css              # Theme đỏ hoàng gia, rồng vàng, hiệu ứng 3D & animation
+│   └── js/
+│       ├── audio.js               # Bộ tổng hợp âm thanh Web Audio API
+│       ├── dice.js                # Render 3 viên xí ngầu chuẩn Việt Nam (SVG/Canvas)
+│       ├── bowl.js                # Cơ chế Bát Đĩa Úp & Nặn Bát tương tác kéo vuốt
+│       ├── soicau.js              # Bảng Vị 6x15, Cầu Bệt Big Road & Biểu đồ điểm
+│       ├── chat.js                # Khung chat cộng đồng & ticker vinh danh đại gia
+│       ├── provably-fair.js       # Thuật toán kiểm chứng minh bạch HMAC-SHA256
+│       └── app.js                 # Điều phối vòng lặp game, phỉnh cược và ví tiền
+├── server.py                      # FastAPI Web Server & WebSocket Hub hợp nhất
 ├── architecture/
 │   └── system-design.md          # Tài liệu thiết kế kiến trúc toàn hệ thống
 ├── docker-compose.yml             # Docker Compose chạy toàn bộ cụm services
@@ -47,7 +114,16 @@ taixiu/
     │   ├── tests/                 # 11 Automated Unit & Integration Tests
     │   ├── Dockerfile
     │   └── requirements.txt
-    └── realtime-service/          # (Giai đoạn tiếp theo) [Port 8004] WebSocket Hub broadcast nhịp cược
+    └── realtime-service/          # [Port 8004] WebSocket Hub broadcast nhịp cược & kết quả xí ngầu (FastAPI)
+        ├── app/
+        │   ├── api/               # Endpoints: /ws, /health, /ready, /realtime/stats, /broadcast, /notify-user
+        │   ├── core/              # Config, Security (JWT + Service Key), Redis Async Engine
+        │   ├── schemas/           # Pydantic Schemas: ServerEnvelope, ClientIncomingMessage, BroadcastRequest
+        │   ├── services/          # ConnectionManager (Concurrent Fanout), RedisSubscriber (Auto Reconnect)
+        │   └── main.py            # FastAPI Entrypoint (Lifespan Pub/Sub)
+        ├── tests/                 # 13 Automated Unit & Integration Tests (WebSocket, Auth, Broadcast)
+        ├── Dockerfile
+        └── requirements.txt
 ```
 
 ---
@@ -85,15 +161,21 @@ uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
 # Game Service (Port 8003)
 cd /home/admin/taixiu/services/game-service
 uvicorn app.main:app --host 0.0.0.0 --port 8003 --reload
+
+# Realtime Service (Port 8004)
+cd /home/admin/taixiu/services/realtime-service
+uvicorn app.main:app --host 0.0.0.0 --port 8004 --reload
 ```
 
 - **Swagger UI Game Service**: [http://localhost:8003/api/v1/docs](http://localhost:8003/api/v1/docs)
+- **Swagger UI Realtime Service**: [http://localhost:8004/api/v1/docs](http://localhost:8004/api/v1/docs)
+- **WebSocket Endpoint**: `ws://localhost:8004/ws` (hoặc `ws://localhost:8004/ws?token=<jwt>`)
 
 ---
 
 ### 2. Khởi Chạy Bằng Docker Compose (Toàn bộ Cụm Dịch Vụ)
 
-Chạy đồng thời **Auth Service**, **Wallet Service**, **Game Service**, 3 cơ sở dữ liệu **PostgreSQL** và **Redis**:
+Chạy đồng thời **Auth Service**, **Wallet Service**, **Game Service**, **Realtime Service**, 3 cơ sở dữ liệu **PostgreSQL** và **Redis**:
 
 ```bash
 cd /home/admin/taixiu
@@ -102,16 +184,32 @@ docker compose up -d --build
 
 ---
 
-## 🧪 Kiểm Thử Tự Động Toàn Bộ Hệ Thống (38 Test Cases)
+## 🧪 Kiểm Thử Tự Động Toàn Bộ Hệ Thống (51 Test Cases)
 
-Hệ thống có bộ 38 test cases bao phủ toàn bộ luồng nghiệp vụ:
+Hệ thống có bộ 51 test cases bao phủ toàn bộ luồng nghiệp vụ trên cả 4 microservices:
 
 ```bash
-# Test toàn bộ 3 microservices
-PYTHONPATH=/home/admin/taixiu/services/auth-service pytest /home/admin/taixiu/services/auth-service/tests/ -v
-PYTHONPATH=/home/admin/taixiu/services/wallet-service pytest /home/admin/taixiu/services/wallet-service/tests/ -v
-PYTHONPATH=/home/admin/taixiu/services/game-service pytest /home/admin/taixiu/services/game-service/tests/ -v
+# Test toàn bộ 4 microservices
+PYTHONPATH=/home/admin/taixiu/services/auth-service /home/admin/taixiu/.venv/bin/pytest /home/admin/taixiu/services/auth-service/tests/ -v
+PYTHONPATH=/home/admin/taixiu/services/wallet-service /home/admin/taixiu/.venv/bin/pytest /home/admin/taixiu/services/wallet-service/tests/ -v
+PYTHONPATH=/home/admin/taixiu/services/game-service /home/admin/taixiu/.venv/bin/pytest /home/admin/taixiu/services/game-service/tests/ -v
+PYTHONPATH=/home/admin/taixiu/services/realtime-service /home/admin/taixiu/.venv/bin/pytest /home/admin/taixiu/services/realtime-service/tests/ -v
 ```
+
+---
+
+## 🔑 Danh Sách API Endpoints của Realtime Service (Port 8004)
+
+Chi tiết thiết kế kiến trúc xem tại [architecture/realtime-service-design.md](file:///home/admin/taixiu/architecture/realtime-service-design.md).
+
+| Giao thức | Endpoint | Mô tả | Quyền truy cập |
+| :--- | :--- | :--- | :--- |
+| `WS` | `/ws` hoặc `/api/v1/ws` | Kênh WebSocket song công cho client (hỗ trợ `?token=<jwt>` và `?room=<room>`) | Khách ẩn danh & Người chơi |
+| `GET` | `/api/v1/health` | Kiểm tra tình trạng sống (Liveness Probe) | Công khai |
+| `GET` | `/api/v1/ready` | Kiểm tra tình trạng kết nối Redis Pub/Sub (Readiness Probe) | Công khai |
+| `GET` | `/api/v1/realtime/stats` | Thống kê số lượng kết nối đang online, người chơi xác thực | Công khai |
+| `POST` | `/api/v1/realtime/broadcast` | Kích hoạt broadcast sự kiện khẩn cấp tới bàn chơi | Nội bộ (`X-Internal-Service-Key` hoặc Admin) |
+| `POST` | `/api/v1/realtime/notify-user/{user_id}` | Gửi thông báo trúng thưởng / biến động ví riêng cho 1 user | Nội bộ (`X-Internal-Service-Key` hoặc Admin) |
 
 ---
 
@@ -132,5 +230,5 @@ PYTHONPATH=/home/admin/taixiu/services/game-service pytest /home/admin/taixiu/se
 
 ## 📋 Các Bước Tiếp Theo Của Hệ Thống
 
-1. **Realtime Service (Port 8004)**: Quản lý WebSocket kết nối hàng nghìn người chơi đồng thời, đồng bộ đồng hồ đếm ngược và trạng thái cược live.
-2. **API Gateway**: Định tuyến toàn bộ lưu lượng qua một cổng duy nhất cho Web/Mobile.
+1. **History & Analytics Service (Port 8005)**: Phân tích thuật toán soi cầu (cầu bệt, 1-1, cầu nghiêng), bảng xếp hạng cược thắng lớn và thống kê phiên.
+2. **API Gateway (Nginx / Envoy)**: Hợp nhất định tuyến các routes `/api/v1/auth`, `/api/v1/wallet`, `/api/v1/game`, `/ws` qua một cổng duy nhất cho Web/Mobile.
