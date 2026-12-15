@@ -209,7 +209,11 @@ class TaiXiuApp {
     });
 
     // Mở các modal
-    this.el.btnDeposit.addEventListener('click', () => this.openModal('deposit'));
+    const deposits = new DepositPanel(this.user.token);
+    this.el.btnDeposit.addEventListener('click', () => {
+      this.openModal('deposit');
+      deposits.open();
+    });
     this.el.btnRules.addEventListener('click', () => this.openModal('rules'));
     this.el.btnHistory.addEventListener('click', () => {
       this._renderHistoryModal();

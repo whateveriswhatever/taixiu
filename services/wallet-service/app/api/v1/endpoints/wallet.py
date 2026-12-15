@@ -3,7 +3,6 @@ from fastapi import APIRouter, Query, status
 
 from app.api.deps import CurrentPlayerIdDep, DbDep, InternalServiceDep
 from app.schemas.wallet import (
-    DepositRequest,
     HoldBetRequest,
     SettleBetRequest,
     TransactionResponse,
@@ -46,22 +45,6 @@ async def get_my_transactions(
         db=db, user_id=player_id, skip=skip, limit=limit, tx_type=type
     )
     return [TransactionResponse.model_validate(tx) for tx in txs]
-
-
-@router.post(
-    "/deposit",
-    response_model=WalletResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Nạp tiền vào ví người chơi",
-)
-async def deposit(
-    db: DbDep,
-    player_id: CurrentPlayerIdDep,
-    data: DepositRequest,
-) -> WalletResponse:
-    """Người chơi hoặc Cổng thanh toán nạp tiền vào ví."""
-    wallet, _ = await wallet_service.deposit(db=db, user_id=player_id, data=data)
-    return WalletResponse.model_validate(wallet)
 
 
 @router.post(

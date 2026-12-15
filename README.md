@@ -232,3 +232,45 @@ Chi tiết thiết kế kiến trúc xem tại [architecture/realtime-service-de
 
 1. **History & Analytics Service (Port 8005)**: Phân tích thuật toán soi cầu (cầu bệt, 1-1, cầu nghiêng), bảng xếp hạng cược thắng lớn và thống kê phiên.
 2. **API Gateway (Nginx / Envoy)**: Hợp nhất định tuyến các routes `/api/v1/auth`, `/api/v1/wallet`, `/api/v1/game`, `/ws` qua một cổng duy nhất cho Web/Mobile.
+
+## Nạp tiền qua chuyển khoản ngân hàng
+
+Wallet Service lưu yêu cầu vào bảng `deposits` tự tạo khi khởi động. Ví tài khoản dùng chung với Game Service. Bàn chơi thử trên trình duyệt vẫn dùng số dư riêng. Nút **+** mở cả hai chế độ.
+
+### Cấu hình và chạy
+
+Đặt các biến sau trong tệp `.env` ở thư mục gốc khi dùng Docker Compose.
+
+| Biến | Giá trị |
+| --- | --- |
+| `DEPOSIT_BANK`, `DEPOSIT_ACCOUNT`, `DEPOSIT_BENEFICIARY` | Tên ngắn của ngân hàng trùng với trường `gateway` của SePay (ví dụ `MBBank`), số tài khoản nhận (giữ số 0 đầu), tên chủ tài khoản |
+| `SEPAY_WEBHOOK_SECRET` | Khóa ký HMAC-SHA256 lấy từ cấu hình webhook SePay, chỉ đặt trên Wallet Service |
+| `DEPOSIT_CONFIRM_KEY` | Tùy chọn khi dùng SePay. Khóa ngẫu nhiên riêng cho hệ thống đối soát và Wallet Service |
+| `SECRET_KEY`, `INTERNAL_API_KEY` | Hai khóa ngẫu nhiên khác nhau dùng chung giữa các dịch vụ. Thay các giá trị mẫu trước khi triển khai |
+| `INITIAL_WELCOME_BONUS` | Thưởng khi tạo ví, mặc định 100000. Đặt 0 nếu không áp dụng |
+
+Khi thiếu thông tin ngân hàng hoặc thiếu cả hai khóa xác nhận, API tạo yêu cầu trả về HTTP 503. Dùng thông tin giả trong môi trường thử nghiệm. Khi chạy trực tiếp từng dịch vụ, đặt các biến trong môi trường của dịch vụ tương ứng và dùng cùng `SECRET_KEY` cho Auth và Wallet.
+
+```bash
+docker compose up -d --build auth-service wallet-service
+cd frontend
+npm run dev
+```
+
+Mở http://localhost:5173, chọn **+ → Ví tài khoản**, đăng nhập hoặc tạo tài khoản. Bấm một mệnh giá để hiện mã QR ngay, hoặc nhập từ 10.000 đến 50.000.000 VND và chọn **Hiện mã QR chuyển khoản**. Kiểm tra người nhận trước khi chuyển tiền. Có thể mở lại yêu cầu đang chờ trong lịch sử.
+
+### Cấu hình VietQR và xác nhận tự động
+
+1. Kết nối tài khoản nhận VND với SePay. Trình duyệt lấy [ảnh VietQR](https://docs.sepay.vn/tao-qr-code-vietqr-dong.html) từ `vietqr.app`, gửi tên ngân hàng, số tài khoản, số tiền và mã yêu cầu. Kiểm tra tên ngân hàng được cả dịch vụ QR và webhook hỗ trợ.
+2. Cấu hình [webhook SePay](https://developer.sepay.vn/en/sepay-webhooks/bat-dau-nhanh) nhận giao dịch **tiền vào** của tài khoản này tại `https://<tên-miền>/api/v1/wallet/deposits/sepay/webhook` (POST JSON). Chuyển tiếp tới Wallet Service và giữ nguyên nội dung HTTP cùng hai header `X-SePay-Timestamp` và `X-SePay-Signature`. Chọn [HMAC-SHA256](https://developer.sepay.vn/en/sepay-webhooks/xac-thuc), đặt `SEPAY_WEBHOOK_SECRET` tương ứng và khởi động lại dịch vụ. Dùng khóa và cơ sở dữ liệu riêng cho môi trường thử nghiệm.
+3. Wallet Service kiểm tra chữ ký, thời gian (sai lệch tối đa 5 phút), chiều giao dịch, ngân hàng, số tài khoản, số tiền và mã TX trong nội dung. Mỗi ID giao dịch SePay chỉ được ghi nhận một lần. Nếu thông tin không khớp, kiểm tra sao kê và nhật ký webhook trước khi xử lý thủ công.
+4. Khi cửa sổ nạp tiền đang mở, trình duyệt kiểm tra `GET /api/v1/wallet/deposits/{code}` mỗi 3 giây. Khi trạng thái là `COMPLETED`, mã QR và thông tin chuyển khoản biến mất, cửa sổ thông báo hiển thị số tiền đã cộng và số dư khả dụng. Đóng cửa sổ không hủy giao dịch.
+
+### API người chơi và đối soát thủ công
+
+- `POST /api/v1/wallet/deposit` yêu cầu access token, số tiền VND nguyên `amount` và UUID `request_id`. Thay đổi này thay thế API cộng tiền trực tiếp. Gửi lại cùng UUID và số tiền sẽ trả về yêu cầu cũ của người chơi.
+- `GET /api/v1/wallet/deposits?skip=0&limit=10` trả về các yêu cầu gần nhất của người chơi. Mỗi yêu cầu lưu thông tin ngân hàng tại thời điểm tạo.
+- Sau khi kiểm tra tiền đã vào đúng tài khoản nhận, đối chiếu mã nội dung và số tiền trên sao kê. Từ hệ thống đối soát riêng, gọi `POST /api/v1/wallet/deposits/{code}/confirm` với header `X-Deposit-Key` và JSON như `{"amount":100000,"receipt":"BANK-12345"}`. Dùng mã giao dịch duy nhất của ngân hàng làm `receipt`. Không đưa khóa vào frontend. Giới hạn đường dẫn xác nhận ở mạng nội bộ khi triển khai.
+- Xác nhận đổi trạng thái từ `PENDING` sang `COMPLETED`, cộng số dư và ghi sổ cái trong cùng giao dịch. Gửi lại cùng dữ liệu không cộng lần hai. Số tiền sai hoặc mã giao dịch đã dùng cho yêu cầu khác trả về HTTP 409.
+
+Nếu chỉ đặt `DEPOSIT_CONFIRM_KEY`, cần xác nhận thủ công. Yêu cầu chưa được xác nhận vẫn ở trạng thái chờ. Khi phục vụ bản build, chuyển tiếp `/api/v1/auth` và `/api/v1/wallet` tới các dịch vụ tương ứng qua HTTPS.

@@ -38,7 +38,7 @@
       </div>
       <div class="wallet">
         <span id="user-balance"></span>
-        <button id="btn-deposit" aria-label="Nạp tiền chơi thử" title="Nạp tiền chơi thử">+</button>
+        <button id="btn-deposit" aria-label="Nạp tiền" title="Nạp tiền">+</button>
       </div>
       <button class="tool" id="btn-sound" title="Âm thanh" aria-label="Âm thanh"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
       <button class="tool" id="btn-rules" title="Luật chơi" aria-label="Luật chơi"><svg class="icon" aria-hidden="true"><use href="#i-rules"/></svg></button>
@@ -167,39 +167,82 @@
        CÁC MODAL HỆ THỐNG
        ========================================================================= -->
 
-  <!-- Modal 1: Nạp Tiền Demo -->
-  <div id="modal-deposit" class="modal-container">
+  <div id="modal-deposit" class="modal-container" role="dialog" aria-modal="true" aria-labelledby="deposit-title">
     <div class="modal-backdrop"></div>
-    <div class="modal-box" style="max-width: 480px;">
+    <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">💰 NẠP TIỀN TRẢI NGHIỆM MIỄN PHÍ</div>
-        <button class="modal-close">&times;</button>
+        <div class="modal-title" id="deposit-title">NẠP TIỀN</div>
+        <button class="modal-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="modal-content">
-        <p style="color: #ddd; margin-bottom: 16px;">
-          Chọn gói tiền trải nghiệm demo để thỏa sức giải trí cùng bàn cược Tài Xỉu Hoàng Gia:
-        </p>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-          <button class="btn-header btn-quick-deposit" data-amount="100000" style="padding: 12px; justify-content: center; font-size: 14px;">
-            +100.000 đ
-          </button>
-          <button class="btn-header btn-quick-deposit" data-amount="500000" style="padding: 12px; justify-content: center; font-size: 14px;">
-            +500.000 đ
-          </button>
-          <button class="btn-header btn-quick-deposit" data-amount="2000000" style="padding: 12px; justify-content: center; font-size: 14px;">
-            +2.000.000 đ
-          </button>
-          <button class="btn-header btn-quick-deposit" data-amount="10000000" style="padding: 12px; justify-content: center; font-size: 14px; background: var(--gold-gradient); color: #000;">
-            +10.000.000 đ (VIP)
-          </button>
-          <button class="btn-header btn-quick-deposit" data-amount="50000000" style="grid-column: 1 / -1; padding: 14px; justify-content: center; font-size: 15px; background: linear-gradient(135deg, #ef4444, #991b1b); color: #fff;">
-            👑 GÓI ĐẠI GIA (+50.000.000 đ)
-          </button>
+        <div class="fund-tabs">
+          <button id="fund-real" aria-pressed="true">Ví tài khoản</button>
+          <button id="fund-demo" aria-pressed="false">Chơi thử</button>
         </div>
+        <section id="fund-account">
+          <p>Ví tài khoản dùng cho trò chơi trực tuyến. Bàn chơi thử có số dư riêng.</p>
+          <p id="fund-status" role="status"></p>
+          <form id="fund-login">
+            <label>Tên đăng nhập<input name="username" required autocomplete="username" maxlength="50"></label>
+            <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="fund-primary">Đăng nhập để nạp tiền</button>
+            <button type="submit" value="register">Tạo tài khoản mới</button>
+          </form>
+          <div id="fund-wallet" hidden>
+            <div class="fund-row">
+              <div><span id="fund-user"></span><strong id="fund-balance"></strong></div>
+              <button id="fund-logout">Đăng xuất</button>
+            </div>
+            <form id="fund-order">
+              <label>Số tiền chuyển khoản (VND)
+                <input name="amount" required type="number" inputmode="numeric" min="10000" max="50000000" step="1" value="100000">
+              </label>
+              <div class="fund-options">
+                <button type="button" data-value="50000">50.000</button>
+                <button type="button" data-value="100000">100.000</button>
+                <button type="button" data-value="200000">200.000</button>
+                <button type="button" data-value="500000">500.000</button>
+              </div>
+              <small>Từ 10.000 đến 50.000.000 đ</small>
+              <button class="fund-primary">Hiện mã QR chuyển khoản</button>
+            </form>
+            <section id="fund-details" hidden>
+              <h3>Quét mã để chuyển khoản</h3>
+              <img id="fund-qr" alt="Mã VietQR chuyển khoản" referrerpolicy="no-referrer" hidden>
+              <p id="fund-qr-error" hidden>Không tải được mã QR. Bạn có thể chuyển khoản theo thông tin bên dưới.</p>
+              <p id="fund-wait" role="status"></p>
+              <dl></dl>
+              <p>Chuyển đúng số tiền và nội dung trên một lần. Ví sẽ được cộng tiền sau khi đối soát.</p>
+              <button id="fund-new">Tạo yêu cầu khác</button>
+            </section>
+            <div class="fund-row">
+              <h3>Lịch sử nạp tiền</h3>
+              <button id="fund-refresh">↻ Cập nhật</button>
+            </div>
+            <div id="fund-history"></div>
+          </div>
+        </section>
+        <section id="fund-practice" hidden>
+          <p>Tiền chơi thử chỉ dùng trên thiết bị này và không có giá trị quy đổi.</p>
+          <div class="fund-options">
+            <button class="btn-quick-deposit" data-amount="100000">+100.000 đ</button>
+            <button class="btn-quick-deposit" data-amount="500000">+500.000 đ</button>
+            <button class="btn-quick-deposit" data-amount="2000000">+2.000.000 đ</button>
+            <button class="btn-quick-deposit" data-amount="10000000">+10.000.000 đ</button>
+            <button class="btn-quick-deposit" data-amount="50000000">+50.000.000 đ</button>
+          </div>
+        </section>
       </div>
     </div>
   </div>
+
+  <dialog id="fund-success" aria-labelledby="fund-success-title">
+    <div aria-hidden="true">✓</div>
+    <h2 id="fund-success-title">Nạp tiền thành công</h2>
+    <p id="fund-credit"></p>
+    <strong id="fund-total"></strong>
+    <form method="dialog"><button autofocus>Hoàn tất</button></form>
+  </dialog>
 
   <!-- Modal 2: Bảng Phân Tích Soi Cầu Chi Tiết -->
   <div id="modal-soicau" class="modal-container">
@@ -327,6 +370,7 @@
   <script src="js/soicau.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/provably-fair.js"></script>
+  <script src="js/deposit.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

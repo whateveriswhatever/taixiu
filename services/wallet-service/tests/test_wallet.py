@@ -33,25 +33,31 @@ async def test_get_wallet_auto_creates_with_welcome_bonus(
 
 
 @pytest.mark.asyncio
-async def test_deposit_and_idempotency(client: AsyncClient, player1_token: str):
+async def test_deposit_and_idempotency(client, player1_token, player2_token, bank):
     headers = {"Authorization": f"Bearer {player1_token}"}
+    path = "/api/v1/wallet"
+    payload = {"amount": 50000, "request_id": "aaf33bc7-0195-4cea-b429-e88811da66af"}
+    for _ in range(2):
+        response = await client.post(path + "/deposit", headers=headers, json=payload)
+        assert response.status_code == 200
+        assert response.json()["status"] == "PENDING"
+    orders = (await client.get(path + "/deposits", headers=headers)).json()
+    assert orders == [response.json()]
+    other = {"Authorization": f"Bearer {player2_token}"}
+    assert (await client.get(path + "/deposits", headers=other)).json() == []
+    assert (await client.post(path + "/deposit", headers=headers,
+                              json={**payload, "amount": 60000})).status_code == 409
 
-    # 1. First deposit of 50,000 VND
-    payload = {
-        "amount": "50000.00",
-        "reference_id": "deposit_order_001",
-        "description": "Nạp tiền qua MoMo",
-    }
-    res1 = await client.post("/api/v1/wallet/deposit", headers=headers, json=payload)
-    assert res1.status_code == 200
-    # 100,000 + 50,000 = 150,000
-    assert Decimal(str(res1.json()["balance"])) == Decimal("150000.00")
-
-    # 2. Duplicate deposit request with same reference_id (Idempotency check)
-    res2 = await client.post("/api/v1/wallet/deposit", headers=headers, json=payload)
-    assert res2.status_code == 200
-    # Balance should NOT increase again
-    assert Decimal(str(res2.json()["balance"])) == Decimal("150000.00")
+    url = path + "/deposits/" + orders[0]["code"] + "/confirm"
+    payment = {"amount": 50000, "receipt": "BANK-001"}
+    assert (await client.post(url, headers=headers, json=payment)).status_code == 403
+    assert (await client.post(url, headers=bank, json={**payment, "amount": 51000})).status_code == 409
+    assert Decimal((await client.get(path + "/me", headers=headers)).json()["balance"]) == 100000
+    for _ in range(2):
+        assert (await client.post(url, headers=bank, json=payment)).json()["status"] == "COMPLETED"
+    assert Decimal((await client.get(path + "/me", headers=headers)).json()["balance"]) == 150000
+    txs = (await client.get(path + "/transactions?type=DEPOSIT", headers=headers)).json()
+    assert len(txs) == 1 and txs[0]["reference_id"] == orders[0]["code"]
 
 
 @pytest.mark.asyncio
@@ -289,3 +295,48 @@ async def test_unauthorized_access(client: AsyncClient):
     )
     assert res_fake.status_code == 401
 
+
+@pytest.mark.asyncio
+async def test_concurrent_confirmation_and_duplicate_receipt(client, bank):
+    import asyncio
+    from uuid import uuid4
+    from tests.conftest import create_test_token
+
+    path = "/api/v1/wallet"
+    headers = {"Authorization": "Bearer " + create_test_token(345, "deposit_test")}
+
+    async def request_transfer():
+        result = await client.post(path + "/deposit", headers=headers,
+                                   json={"request_id": str(uuid4()), "amount": 10000})
+        return path + "/deposits/" + result.json()["code"] + "/confirm"
+
+    first = await request_transfer()
+    second = await request_transfer()
+    payment = {"amount": 10000, "receipt": "Bank-345"}
+    results = await asyncio.gather(*(
+        client.post(first, headers=bank, json=payment) for _ in range(3)
+    ))
+    assert all(result.status_code == 200 for result in results)
+    payment["receipt"] = "BANK-345"
+    assert (await client.post(second, headers=bank, json=payment)).status_code == 409
+    assert Decimal((await client.get(path + "/me", headers=headers)).json()["balance"]) == 110000
+    orders = (await client.get(path + "/deposits", headers=headers)).json()
+    assert sorted(item["status"] for item in orders) == ["COMPLETED", "PENDING"]
+
+
+@pytest.mark.asyncio
+async def test_deposit_configuration_and_amount_limits(client, player1_token, monkeypatch):
+    from uuid import uuid4
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "DEPOSIT_CONFIRM_KEY", "")
+    monkeypatch.setattr(settings, "SEPAY_WEBHOOK_SECRET", "")
+    path = "/api/v1/wallet/deposit"
+    headers = {"Authorization": f"Bearer {player1_token}"}
+    for amount in [9999, 50000001, 10000.5, True]:
+        response = await client.post(path, headers=headers,
+                                     json={"amount": amount, "request_id": str(uuid4())})
+        assert response.status_code == 422
+    response = await client.post(path, headers=headers,
+                                 json={"amount": 10000, "request_id": str(uuid4())})
+    assert response.status_code == 503

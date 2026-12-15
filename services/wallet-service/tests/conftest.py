@@ -103,3 +103,11 @@ def admin_token() -> str:
 def internal_headers() -> dict:
     return {"X-Internal-Service-Key": settings.INTERNAL_API_KEY}
 
+
+@pytest.fixture
+def bank(monkeypatch):
+    monkeypatch.setattr(settings, "DEPOSIT_BANK", "Test Bank")
+    monkeypatch.setattr(settings, "DEPOSIT_ACCOUNT", "000123")
+    monkeypatch.setattr(settings, "DEPOSIT_BENEFICIARY", "Test")
+    monkeypatch.setattr(settings, "DEPOSIT_CONFIRM_KEY", "test-key")
+    return {"X-Deposit-Key": "test-key"}

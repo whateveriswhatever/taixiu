@@ -13,6 +13,8 @@ def decode_token(token: str) -> Dict[str, Any]:
             algorithms=[settings.ALGORITHM],
             options={"require": ["exp", "sub", "type"]},
         )
+        if payload["type"] != "access":
+            raise ValueError("Yêu cầu access token")
         return payload
     except jwt.ExpiredSignatureError:
         raise ValueError("Token đã hết hạn")

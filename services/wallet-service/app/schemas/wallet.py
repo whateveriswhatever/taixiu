@@ -1,3 +1,4 @@
+from uuid import UUID
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum
@@ -26,9 +27,40 @@ class WalletResponse(BaseModel):
 
 
 class DepositRequest(BaseModel):
-    amount: Decimal = Field(..., gt=0, description="Số tiền nạp (phải lớn hơn 0)")
-    reference_id: Optional[str] = Field(None, description="Mã giao dịch nạp đối chiếu")
-    description: Optional[str] = Field("Nạp tiền vào ví", description="Mô tả giao dịch")
+    model_config = ConfigDict(extra="forbid")
+    amount: int = Field(strict=True, ge=10000, le=50000000)
+    request_id: UUID
+
+
+class DepositConfirmation(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    amount: int = Field(strict=True, ge=10000, le=50000000)
+    receipt: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_.:/-]+$")
+
+
+class DepositResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    code: str
+    amount: int
+    bank: str
+    account: str
+    beneficiary: str
+    status: str
+    created_at: datetime
+    completed_at: datetime | None
+
+
+class DepositStatus(DepositResponse):
+    balance: Decimal
+
+
+class SePayTransfer(BaseModel):
+    id: int = Field(strict=True, gt=0, le=2**63 - 1)
+    gateway: str
+    accountNumber: str
+    content: str
+    transferType: str
+    transferAmount: int = Field(strict=True, ge=10000, le=50000000)
 
 
 class WithdrawRequest(BaseModel):

@@ -20,6 +20,12 @@ class Settings(BaseSettings):
     # Welcome bonus for new players
     INITIAL_WELCOME_BONUS: float = 100000.0
 
+    DEPOSIT_BANK: str = ""
+    DEPOSIT_ACCOUNT: str = ""
+    DEPOSIT_BENEFICIARY: str = ""
+    SEPAY_WEBHOOK_SECRET: str = ""
+    DEPOSIT_CONFIRM_KEY: str = ""
+
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = ["*"]
 

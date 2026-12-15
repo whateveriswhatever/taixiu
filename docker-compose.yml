@@ -87,7 +87,7 @@ services:
     environment:
       - PROJECT_NAME=Tài Xỉu Auth Service
       - API_V1_STR=/api/v1
-      - SECRET_KEY=taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026
+      - SECRET_KEY=${SECRET_KEY:-taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026}
       - ALGORITHM=HS256
       - ACCESS_TOKEN_EXPIRE_MINUTES=30
       - REFRESH_TOKEN_EXPIRE_DAYS=7
@@ -110,10 +110,15 @@ services:
     environment:
       - PROJECT_NAME=Tài Xỉu Wallet Service
       - API_V1_STR=/api/v1
-      - SECRET_KEY=taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026
+      - SECRET_KEY=${SECRET_KEY:-taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026}
       - ALGORITHM=HS256
-      - INTERNAL_API_KEY=internal_service_secret_taixiu_game_engine_key_2026
-      - INITIAL_WELCOME_BONUS=100000.0
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-internal_service_secret_taixiu_game_engine_key_2026}
+      - DEPOSIT_BANK=${DEPOSIT_BANK:-}
+      - DEPOSIT_ACCOUNT=${DEPOSIT_ACCOUNT:-}
+      - DEPOSIT_BENEFICIARY=${DEPOSIT_BENEFICIARY:-}
+      - SEPAY_WEBHOOK_SECRET=${SEPAY_WEBHOOK_SECRET:-}
+      - DEPOSIT_CONFIRM_KEY=${DEPOSIT_CONFIRM_KEY:-}
+      - INITIAL_WELCOME_BONUS=${INITIAL_WELCOME_BONUS:-100000.0}
       - DATABASE_URL=postgresql+asyncpg://taixiu_admin:taixiu_secret_password@wallet-db:5432/taixiu_wallet
     ports:
       - "8002:8002"
@@ -135,10 +140,10 @@ services:
     environment:
       - PROJECT_NAME=Tài Xỉu Game Engine Service
       - API_V1_STR=/api/v1
-      - SECRET_KEY=taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026
+      - SECRET_KEY=${SECRET_KEY:-taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026}
       - ALGORITHM=HS256
       - WALLET_SERVICE_URL=http://wallet-service:8002/api/v1/wallet
-      - INTERNAL_API_KEY=internal_service_secret_taixiu_game_engine_key_2026
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-internal_service_secret_taixiu_game_engine_key_2026}
       - BETTING_DURATION_SECONDS=35
       - SHAKING_DURATION_SECONDS=10
       - SETTLING_DURATION_SECONDS=5
@@ -163,9 +168,9 @@ services:
       - PROJECT_NAME=Tài Xỉu Realtime Gateway Service
       - PORT=8004
       - API_V1_STR=/api/v1
-      - SECRET_KEY=taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026
+      - SECRET_KEY=${SECRET_KEY:-taixiu_super_secure_jwt_secret_key_change_me_in_prod_2026}
       - ALGORITHM=HS256
-      - INTERNAL_API_KEY=internal_service_secret_taixiu_game_engine_key_2026
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-internal_service_secret_taixiu_game_engine_key_2026}
       - REDIS_URL=redis://redis:6379/0
       - REDIS_CHANNEL_BROADCAST=taixiu:events:broadcast
       - REDIS_CHANNEL_USER_PREFIX=taixiu:events:user:

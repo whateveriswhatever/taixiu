@@ -948,3 +948,101 @@ th, td { padding: 8px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #bigwin-marquee { overflow-x: auto; }
 }
+
+#modal-deposit .modal-box { max-width: 460px; }
+#modal-deposit [hidden] { display: none; }
+#modal-deposit form, .fund-options, .fund-tabs {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.fund-tabs, .fund-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#modal-deposit .modal-content button {
+  min-height: 38px;
+  color: var(--gold);
+  border-radius: 9px;
+  padding: 6px 10px;
+}
+.fund-options button, .fund-tabs button { border: 1px solid var(--line); }
+#modal-deposit button:is(.fund-primary, [aria-pressed=true]) {
+  background: var(--metal);
+  color: #3d1306;
+}
+#modal-deposit button:disabled { opacity: .55; cursor: wait; }
+#modal-deposit input {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin-top: 4px;
+  font: 16px var(--font-main);
+  background: #100609;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#modal-deposit p, #modal-deposit small, #fund-details dt { color: #d8bfb2; }
+#modal-deposit input, #fund-details dd { user-select: text; -webkit-user-select: text; }
+#fund-order .fund-options { grid-template-columns: repeat(4, 1fr); margin: 0; gap: 5px; }
+#fund-order .fund-options button { padding: 4px; font-size: 12px; }
+.fund-row, #fund-history > * {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding: 10px 0;
+}
+#fund-balance { display: block; color: var(--gold); font-size: 23px; }
+#fund-details { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #100609; }
+#fund-details dl { display: grid; grid-template-columns: auto 1fr; gap: 6px; margin: 12px 0; }
+#fund-details dd { text-align: right; font-weight: bold; color: var(--gold); overflow-wrap: anywhere; }
+#fund-history > * { display: flex; padding: 10px; text-align: left; font-size: 12px; margin: 0; }
+#fund-history span { text-align: right; white-space: nowrap; }
+#fund-history .paid { color: #80e4ae; }
+#modal-deposit #fund-status { color: var(--gold); margin-top: 8px; }
+@media (max-width: 390px) {
+  #fund-order .fund-options { grid-template-columns: repeat(2, 1fr); }
+}
+
+#fund-details h3, #fund-wait, #fund-qr-error { text-align: center; }
+#fund-qr {
+  display: block;
+  width: min(216px, 100%);
+  aspect-ratio: 1;
+  padding: 10px;
+  margin: 12px auto;
+  border-radius: 12px;
+  background: white;
+}
+#modal-deposit #fund-wait { color: var(--gold); }
+#fund-success {
+  margin: auto;
+  padding: 28px;
+  width: min(370px, 90vw);
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: #fff4e2;
+  text-align: center;
+  line-height: 1.6;
+}
+#fund-success::backdrop { background: rgb(0 0 0 / 78%); }
+#fund-success div {
+  background: #14382e;
+  color: #80e4ae;
+  font-size: 36px;
+  width: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+}
+#fund-success h2 { justify-content: center; color: var(--gold); }
+#fund-success p { margin: 12px 0 4px; }
+#fund-success button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 11px;
+  background: var(--metal);
+  color: #3d1306;
+  border-radius: 9px;
+}

@@ -7,8 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models.transaction import TransactionStatus, TransactionType, WalletTransaction
 from app.models.wallet import Wallet
+from app.models.deposit import Deposit
 from app.schemas.wallet import (
-    DepositRequest,
     HoldBetRequest,
     SettleBetRequest,
     SettleResult,
@@ -70,53 +70,29 @@ class WalletService:
         result = await db.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def deposit(
-        self, db: AsyncSession, user_id: int, data: DepositRequest
-    ) -> Tuple[Wallet, WalletTransaction]:
-        """Nạp tiền vào tài khoản người chơi (Hỗ trợ Idempotency)."""
-        # Kiểm tra idempotency nếu có reference_id
-        if data.reference_id:
-            stmt = select(WalletTransaction).where(
-                WalletTransaction.reference_id == data.reference_id,
-                WalletTransaction.type == TransactionType.DEPOSIT.value,
-            )
-            res = await db.execute(stmt)
-            existing_tx = res.scalar_one_or_none()
-            if existing_tx:
-                wallet = await self.get_or_create_wallet(db, user_id)
-                return wallet, existing_tx
-
-        wallet = await self.get_or_create_wallet(db, user_id, for_update=True)
+    async def credit_deposit(self, db: AsyncSession, order: Deposit) -> Wallet:
+        """Called only after claiming a pending order in this transaction."""
+        wallet = await self.get_or_create_wallet(db, order.user_id, for_update=True)
         if not wallet.is_active:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Ví của tài khoản đã bị khóa",
-            )
+            raise HTTPException(403, "Ví của tài khoản đã bị khóa")
 
-        amount = Decimal(str(data.amount))
-        balance_before = wallet.balance
-        balance_after = balance_before + amount
-
-        wallet.balance = balance_after
-
-        tx = WalletTransaction(
+        before = wallet.balance
+        wallet.balance += order.amount
+        db.add(WalletTransaction(
             wallet_id=wallet.id,
-            user_id=user_id,
-            amount=amount,
-            balance_before=balance_before,
-            balance_after=balance_after,
+            user_id=wallet.user_id,
+            amount=order.amount,
+            balance_before=before,
+            balance_after=wallet.balance,
             locked_before=wallet.locked_balance,
             locked_after=wallet.locked_balance,
             type=TransactionType.DEPOSIT.value,
             status=TransactionStatus.COMPLETED.value,
-            reference_id=data.reference_id,
-            description=data.description or "Nạp tiền vào ví",
-        )
-        db.add(tx)
+            reference_id=order.code,
+            description="Nạp tiền qua chuyển khoản ngân hàng",
+        ))
         await db.flush()
-        await db.refresh(tx)
-        await db.refresh(wallet)
-        return wallet, tx
+        return wallet
 
     async def withdraw(
         self, db: AsyncSession, user_id: int, data: WithdrawRequest
