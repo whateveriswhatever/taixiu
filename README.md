@@ -1,4 +1,4 @@
-# 🎲 Nền Tảng Trò Chơi Tài Xỉu Hoàng Gia (Vietnamese Style Sic Bo Web Platform)
+# BuLon88 - Nền tảng thay đổi cuộc sống
 
 Hệ thống ứng dụng web và cụm microservices hiệu năng cao phục vụ trò chơi **Tài Xỉu trực tuyến**, được thiết kế giao diện và trải nghiệm tương tác đậm chất **truyền thống của người Việt Nam** (phong cách bàn cược hoàng gia đỏ - vàng rồng, cơ chế nặn bát 3D hồi hộp, hệ thống soi cầu bệt/bảng vị chuyên nghiệp, âm thanh Web Audio chân thực và thuật toán minh bạch công bằng Provably Fair).
 
