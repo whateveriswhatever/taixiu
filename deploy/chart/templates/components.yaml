@@ -1,0 +1,82 @@
+{{- range $name, $port := .Values.components }}
+{{- $frontend := eq $name "frontend" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector:
+    app: {{ $name }}
+  ports:
+    - port: {{ $port }}
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.registry }}/{{ $name }}:{{ $.Values.tag }}"
+          ports:
+            - name: http
+              containerPort: {{ $port }}
+          {{- if not $frontend }}
+          {{- if eq $name "wallet-service" }}
+          envFrom:
+            - secretRef:
+                name: {{ $name }}
+          {{- end }}
+          env:
+            {{- $urlKey := ternary "REDIS_URL" "DATABASE_URL" (eq $name "realtime-service") }}
+            - name: {{ $urlKey }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $name }}
+                  key: {{ $urlKey }}
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: taixiu-shared
+                  key: SECRET_KEY
+            {{- if ne $name "auth-service" }}
+            - name: INTERNAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: taixiu-shared
+                  key: INTERNAL_API_KEY
+            {{- end }}
+            {{- if eq $name "game-service" }}
+            - name: WALLET_SERVICE_URL
+              value: http://wallet-service:8002/api/v1/wallet
+            {{- end }}
+          {{- end }}
+          readinessProbe:
+            httpGet:
+              path: {{ ternary "/" "/api/v1/ready" $frontend }}
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: {{ ternary "/" "/api/v1/health" $frontend }}
+              port: http
+            timeoutSeconds: 3
+            initialDelaySeconds: 20
+{{- end }}

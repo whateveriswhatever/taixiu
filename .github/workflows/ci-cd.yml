@@ -1,0 +1,96 @@
+name: CI/CD
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.sha }}-${{ github.run_id }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+      - run: |
+          helm lint deploy/chart
+          helm template taixiu deploy/chart --set-string tag="$TAG" > /dev/null
+
+  image:
+    timeout-minutes: 20
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [frontend, auth-service, wallet-service, game-service, realtime-service]
+    env:
+      COMPONENT: ${{ matrix.component }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and test
+        run: |
+          context="services/$COMPONENT"
+          if [[ "$COMPONENT" == frontend ]]; then context=frontend; fi
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/$COMPONENT:$TAG"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$image" "$context"
+          if [[ "$COMPONENT" == frontend ]]; then
+            docker run --rm --add-host auth-service:127.0.0.1 --add-host wallet-service:127.0.0.1 \
+              --add-host game-service:127.0.0.1 --add-host realtime-service:127.0.0.1 "$image" nginx -t
+          else
+            docker run --rm "$image" python -m pytest -q
+          fi
+      - name: Publish to GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+
+  release:
+    needs: image
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: taixiu-gitops
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Update Argo CD release
+        run: |
+          if [[ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this release."
+            exit 0
+          fi
+          if git show-ref --verify --quiet refs/remotes/origin/gitops; then
+            git switch -c gitops origin/gitops
+          else
+            git switch --orphan gitops
+          fi
+          git restore --source="$GITHUB_SHA" --staged --worktree -- deploy/chart
+          printf 'registry: ghcr.io/%s\ntag: "%s"\n' "${GITHUB_REPOSITORY,,}" "$TAG" > deploy/chart/release.yaml
+          git add deploy/chart
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy $TAG"
+          git push origin HEAD:refs/heads/gitops

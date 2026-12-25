@@ -1,0 +1,9 @@
+registry: ghcr.io/whateveriswhatever/taixiu
+tag: local
+imagePullSecrets: []
+components:
+  frontend: 8080
+  auth-service: 8001
+  wallet-service: 8002
+  game-service: 8003
+  realtime-service: 8004

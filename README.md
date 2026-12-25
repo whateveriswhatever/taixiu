@@ -2,6 +2,10 @@
 
 Hệ thống ứng dụng web và cụm microservices hiệu năng cao phục vụ trò chơi **Tài Xỉu trực tuyến**, được thiết kế giao diện và trải nghiệm tương tác đậm chất **truyền thống của người Việt Nam** (phong cách bàn cược hoàng gia đỏ - vàng rồng, cơ chế nặn bát 3D hồi hộp, hệ thống soi cầu bệt/bảng vị chuyên nghiệp, âm thanh Web Audio chân thực và thuật toán minh bạch công bằng Provably Fair).
 
+## CI/CD với GitHub Actions và Argo CD
+
+Xem [hướng dẫn triển khai Kubernetes](deploy/README.md) để cấu hình GHCR, Secret, đồng bộ và rollback.
+
 ---
 
 ## 🌟 Các Tính Năng Đậm Phong Cách Việt Nam
