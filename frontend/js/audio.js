@@ -1,5 +1,5 @@
 /**
- * Audio Engine cho Tài Xỉu Hoàng Gia
+ * Audio Engine cho BuLon88
  * Sử dụng Web Audio API thuần - Không phụ thuộc file ngoài, không lo lỗi 404/CORS.
  */
 class SoundEngine {

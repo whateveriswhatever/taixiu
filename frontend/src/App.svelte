@@ -55,7 +55,7 @@
 </script>
 
 <main class="container mx-auto p-4">
-  <h1 class="text-2xl font-bold mb-4">Tài Xỉu Realtime Dashboard</h1>
+  <h1 class="text-2xl font-bold mb-4">BuLon88 Realtime Dashboard</h1>
   {#if $connectionStatus === 'connected'}
     <GameBoard {round} />
   {:else if $connectionStatus === 'connecting'}

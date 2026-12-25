@@ -1,5 +1,5 @@
 /**
- * Main Application Controller - Tài Xỉu Hoàng Gia (Vietnamese Style)
+ * Main Application Controller - BuLon88 (Vietnamese Style)
  */
 class TaiXiuApp {
   constructor() {

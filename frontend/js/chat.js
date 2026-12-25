@@ -59,7 +59,7 @@ class ChatManager {
 
   _seedInitialMessages() {
     const initialSamples = [
-      { sender: 'Hệ Thống', vip: 'ADMIN', text: 'Chào mừng bạn đến với Tài Xỉu Hoàng Gia! Bàn chơi thử sử dụng tiền ảo.', isSystem: true },
+      { sender: 'Hệ Thống', vip: 'ADMIN', text: 'Chào mừng bạn đến với BuLon88! Bàn chơi thử sử dụng tiền ảo.', isSystem: true },
       { sender: 'Lộc_Phát_6868', vip: 'VIP 5', text: 'Anh em vào bàn đông vui quá 😄', isSystem: false },
       { sender: 'Bách_Chiến_Vip', vip: 'VIP 7', text: 'Có ai thích tự nặn bát không?', isSystem: false },
       { sender: 'Thánh_Soi_Cầu', vip: 'VIP 3', text: 'Tui toàn kéo từ từ xem từng viên thôi', isSystem: false }
